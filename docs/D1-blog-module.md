@@ -301,7 +301,7 @@ sequenceDiagram
 
 ## 11. Left out
 
-- Writing posts from an admin page (the store reads only; posts are pushed to git)
+- Writing posts from an admin page (the store reads only; posts are pushed to git). Taken up in [D2](./D2-blog-database-and-editor.md): posts in the host's database, written in an editor
 - Comments, likes, view counts, a mail newsletter
 - Search (C's search box); topic buttons as filters on the list
 - More than one language
