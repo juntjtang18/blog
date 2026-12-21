@@ -1,6 +1,6 @@
 # D1 · blog — A shared blog module
 
-**Status:** 2026-12-21, design agreed, no code yet
+**Status:** 2026-12-21, open questions answered; no code yet
 **Package:** `@langgo/blog` · repo [juntjtang18/blog](https://github.com/juntjtang18/blog), released by tag on `main`
 **Skins:** A, D and B of [the four designs](https://claude.ai/artifact/DG3jsuzP79n4hufLcBqMw4) (sources in [design/project/](../design/project/))
 **First host:** aec-ai, whose `src/blog` (PR ecmonster/aec-ai#90) this package replaces
