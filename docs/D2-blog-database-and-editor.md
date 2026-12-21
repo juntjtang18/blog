@@ -1,6 +1,6 @@
 # D2 · blog — Posts in the database, written on the website
 
-**Status:** 2026-12-21, design for review
+**Status:** 2026-12-21, design for review (package ecmonster/aec-ai#94, aec-ai #95)
 **Package:** `@langgo/blog` v0.2.0 · builds on [D1](./D1-blog-module.md)
 **First host:** aec-ai (it runs on MySQL already: test and prod each have their own database)
 **Follows:** A2 design and coding principles (three layers, one owner per rule, the view never reads data, stateless processes)
@@ -202,8 +202,8 @@ app.register(async (admin) => {
 
 ## 7. Plan
 
-1. **Package v0.2.0** (this repo): `PostStore` writes; `MySqlStore`, `MemoryStore`, `FileStore` writes; `BLOG_MIGRATIONS`; `BlogEditor`, `EditorPages`, `blogEditorRoutes`, the editor's stylesheet; the example host gets the editor. Tests: unit on `BlogEditor` and each store; `MySqlStore` against a real MySQL (a local container, gated by `BLOG_TEST_DB_URL`); route tests for every editor address. Release `v0.2.0` by tag on `main`.
-2. **aec-ai** (an issue of its own): bump to `#v0.2.0`, migrations, the store, Admin → Blog, remove the posts folder; e2e on MySQL: write a post in the editor, see it on `/blog`. Verify on test.aec-ai.com.
+1. **Package v0.2.0** (ecmonster/aec-ai#94): `PostStore` writes; `MySqlStore`, `MemoryStore`, `FileStore` writes; `BLOG_MIGRATIONS`; `BlogEditor`, `EditorPages`, `blogEditorRoutes`, the editor's stylesheet; the example host gets the editor. Tests: unit on `BlogEditor` and each store; `MySqlStore` against a real MySQL (a local container, gated by `BLOG_TEST_DB_URL`); route tests for every editor address. Release `v0.2.0` by tag on `main`.
+2. **aec-ai** (ecmonster/aec-ai#95): bump to `#v0.2.0`, migrations, the store, Admin → Blog, remove the posts folder; e2e on MySQL: write a post in the editor, see it on `/blog`. Verify on test.aec-ai.com.
 
 ## 8. Done when
 
