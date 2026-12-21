@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Blog list — D, index and sidebar</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@600;800&amp;family=Source+Sans+3:wght@400;600&amp;display=swap">
+<style>
+body{margin:0;background:#F7F5F0}
+a{color:#1F3550;text-decoration:none}a:hover{color:#2F6CB3}
+.row:hover h2{color:#2F6CB3}
+</style>
+</helmet>
+<div style="font-family:'Source Sans 3',system-ui,sans-serif;color:#1F3550;background:#F7F5F0">
+<header style="background:#E9F0F8;border-bottom:1px solid #DCE3EC">
+<div style="max-width:1152px;margin:0 auto;padding:14px 32px;display:flex;align-items:center;gap:16px;flex-wrap:wrap">
+<img src="/_blob/efac475f4fed4eb357bf3a2cfbf9f736" alt="aec-ai" style="height:30px;width:auto">
+<nav style="margin-left:auto;display:flex;gap:6px;align-items:center;flex-wrap:wrap;font-size:15px">
+<a href="#" style="padding:10px 14px">Request a Service</a>
+<a href="#" aria-current="page" style="padding:10px 16px;background:#FFFFFF;border-radius:999px;font-weight:600">Blog</a>
+<a href="#" style="padding:10px 14px;color:#2F6CB3;font-weight:600">Register</a>
+<a href="#" style="padding:10px 18px;border:1px solid #DCE3EC;background:#FFFFFF;border-radius:999px;font-weight:600">Sign in</a>
+</nav>
+</div>
+</header>
+
+<div style="max-width:1152px;margin:0 auto;padding:56px 32px 96px;display:flex;flex-wrap:wrap;gap:56px;align-items:flex-start">
+<aside style="flex:1 1 220px;max-width:260px;display:flex;flex-direction:column;gap:32px">
+<div style="display:flex;flex-direction:column;gap:8px">
+<h1 style="margin:0;font-family:Manrope,system-ui,sans-serif;font-weight:800;font-size:40px;letter-spacing:-0.02em">Blog</h1>
+<p style="margin:0;font-size:17px;line-height:1.5;color:#50627A">How AI draws building systems, and what we learn doing it.</p>
+</div>
+<nav aria-label="Topics" style="display:flex;flex-direction:column;gap:2px;font-size:16px">
+<h2 style="margin:0 0 6px;font-family:Manrope,system-ui,sans-serif;font-weight:600;font-size:15px;color:#50627A">Topics</h2>
+<a href="#" aria-current="true" style="display:flex;justify-content:space-between;padding:8px 12px;border-radius:12px;background:#FFFFFF;border:1px solid #DCE3EC;font-weight:600"><span>All posts</span><span style="color:#50627A;font-weight:400">6</span></a>
+<a href="#" style="display:flex;justify-content:space-between;padding:8px 13px"><span>Electrical</span><span style="color:#50627A">2</span></a>
+<a href="#" style="display:flex;justify-content:space-between;padding:8px 13px"><span>Residential</span><span style="color:#50627A">1</span></a>
+<a href="#" style="display:flex;justify-content:space-between;padding:8px 13px"><span>Results</span><span style="color:#50627A">1</span></a>
+<a href="#" style="display:flex;justify-content:space-between;padding:8px 13px"><span>How-to</span><span style="color:#50627A">1</span></a>
+<a href="#" style="display:flex;justify-content:space-between;padding:8px 13px"><span>Pricing</span><span style="color:#50627A">1</span></a>
+</nav>
+<div style="display:flex;flex-direction:column;gap:10px;border-top:1px solid #DCE3EC;padding-top:24px">
+<h2 style="margin:0;font-family:Manrope,system-ui,sans-serif;font-weight:600;font-size:15px;color:#50627A">Follow</h2>
+<a href="#" style="display:flex;gap:8px;align-items:center;font-size:16px"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 11a9 9 0 0 1 9 9"/><path d="M4 4a16 16 0 0 1 16 16"/><circle cx="5" cy="19" r="1"/></svg>RSS feed</a>
+<a href="#" style="display:flex;gap:8px;align-items:center;font-size:16px"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 10v7M8 7v.01M12 17v-4a2 2 0 0 1 4 0v4"/></svg>LinkedIn</a>
+</div>
+</aside>
+
+<main style="flex:999 1 560px;min-width:0;display:flex;flex-direction:column">
+<a href="D-post.dc.html" class="row" style="display:flex;gap:28px;align-items:center;padding:28px 0;border-bottom:1px solid #DCE3EC;flex-wrap:wrap-reverse">
+<div style="flex:1 1 360px;display:flex;flex-direction:column;gap:8px"><p style="margin:0;font-size:14px;color:#50627A">Electrical · December 18, 2026</p><h2 style="margin:0;font-family:Manrope,system-ui,sans-serif;font-weight:800;font-size:26px;line-height:1.25">An electrical TI set, drawn by AI and checked by an engineer</h2><p style="margin:0;font-size:17px;line-height:1.5;color:#50627A">From a floor plan and a few answers to a full set of sheets: what the AI drew, what the engineer changed, and why.</p></div>
+<div style="flex:0 0 220px;aspect-ratio:4/3;background:#FFFFFF;border:1px solid #DCE3EC;border-radius:16px;overflow:hidden;display:flex"><img src="/_blob/b5ae1626dbc7a749d1a951808688b1c2" alt="" style="width:100%;height:100%;object-fit:contain;padding:10px;box-sizing:border-box"></div>
+</a>
+<a href="#" class="row" style="display:flex;gap:28px;align-items:center;padding:28px 0;border-bottom:1px solid #DCE3EC;flex-wrap:wrap-reverse">
+<div style="flex:1 1 360px;display:flex;flex-direction:column;gap:8px"><p style="margin:0;font-size:14px;color:#50627A">Electrical · December 4, 2026</p><h2 style="margin:0;font-family:Manrope,system-ui,sans-serif;font-weight:800;font-size:26px;line-height:1.25">Panel schedules the AI fills in, and the ones we still check by hand</h2><p style="margin:0;font-size:17px;line-height:1.5;color:#50627A">Which lines of a schedule come straight from the plan, and which need an engineer's eye.</p></div>
+<div style="flex:0 0 220px;aspect-ratio:4/3;background:#FFFFFF;border:1px solid #DCE3EC;border-radius:16px;overflow:hidden;display:flex"><img src="/_blob/5b261f2a7db2887c2ee8893ff99f4314" alt="" style="width:100%;height:100%;object-fit:contain;padding:10px;box-sizing:border-box"></div>
+</a>
+<a href="#" class="row" style="display:flex;gap:28px;align-items:center;padding:28px 0;border-bottom:1px solid #DCE3EC;flex-wrap:wrap-reverse">
+<div style="flex:1 1 360px;display:flex;flex-direction:column;gap:8px"><p style="margin:0;font-size:14px;color:#50627A">How-to · November 27, 2026</p><h2 style="margin:0;font-family:Manrope,system-ui,sans-serif;font-weight:800;font-size:26px;line-height:1.25">What to send us for a lighting layout</h2><p style="margin:0;font-size:17px;line-height:1.5;color:#50627A">A reflected ceiling plan helps; a phone photo of the space helps too.</p></div>
+<div style="flex:0 0 220px;aspect-ratio:4/3;background:#FFFFFF;border:1px solid #DCE3EC;border-radius:16px;overflow:hidden;display:flex"><img src="/_blob/35064c7e8d67e4bed4b65dddfe52edff" alt="" style="width:100%;height:100%;object-fit:contain;padding:10px;box-sizing:border-box"></div>
+</a>
+<a href="#" class="row" style="display:flex;gap:28px;align-items:center;padding:28px 0;border-bottom:1px solid #DCE3EC;flex-wrap:wrap-reverse">
+<div style="flex:1 1 360px;display:flex;flex-direction:column;gap:8px"><p style="margin:0;font-size:14px;color:#50627A">Results · November 20, 2026</p><h2 style="margin:0;font-family:Manrope,system-ui,sans-serif;font-weight:800;font-size:26px;line-height:1.25">Plan, AI draft and issued set, side by side</h2><p style="margin:0;font-size:17px;line-height:1.5;color:#50627A">Three versions of the same sheet, and where they differ.</p></div>
+<div style="flex:0 0 220px;aspect-ratio:4/3;background:#FFFFFF;border:1px solid #DCE3EC;border-radius:16px;overflow:hidden;display:flex"><img src="/_blob/61928f9fa0566b9d9dcd90231b9a8c94" alt="" style="width:100%;height:100%;object-fit:contain;padding:10px;box-sizing:border-box"></div>
+</a>
+<a href="#" class="row" style="display:flex;gap:28px;align-items:center;padding:28px 0;border-bottom:1px solid #DCE3EC;flex-wrap:wrap-reverse">
+<div style="flex:1 1 360px;display:flex;flex-direction:column;gap:8px"><p style="margin:0;font-size:14px;color:#50627A">Residential · November 13, 2026</p><h2 style="margin:0;font-family:Manrope,system-ui,sans-serif;font-weight:800;font-size:26px;line-height:1.25">Load calculations for a laneway house</h2><p style="margin:0;font-size:17px;line-height:1.5;color:#50627A">What goes into the calculation, and the answers we ask the owner for.</p></div>
+<div style="flex:0 0 220px;aspect-ratio:4/3;background:#FFFFFF;border:1px solid #DCE3EC;border-radius:16px;overflow:hidden;display:flex"><img src="/_blob/8163c3700ccdf2ce6bd6567722c42db0" alt="" style="width:100%;height:100%;object-fit:contain;padding:10px;box-sizing:border-box"></div>
+</a>
+<nav aria-label="Pages" style="display:flex;justify-content:space-between;padding-top:28px;font-size:16px;font-weight:600"><span style="color:#50627A;font-weight:400">Page 1 of 2</span><a href="#" style="color:#2F6CB3">Older posts →</a></nav>
+</main>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":1400}}'>
+class Component extends DCLogic {
+renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

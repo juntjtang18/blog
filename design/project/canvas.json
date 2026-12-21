@@ -1,0 +1,120 @@
+{
+ "v": 3,
+ "createdOnFiles": {
+  "v": 1,
+  "at": "2026-12-21T21:30:00Z"
+ },
+ "title": "Blog \u2014 4 layout designs",
+ "launch": {
+  "view": "canvas"
+ },
+ "pages": [],
+ "boards": {
+  "Main.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 1280,
+   "h": 1780,
+   "title": "A \u00b7 Featured + grid \u2014 list",
+   "expand": "fill"
+  },
+  "A-post.dc.html": {
+   "x": 1360,
+   "y": 0,
+   "w": 1280,
+   "h": 3320,
+   "title": "A \u00b7 Featured + grid \u2014 post",
+   "expand": "fill"
+  },
+  "B-list.dc.html": {
+   "x": 0,
+   "y": 3700,
+   "w": 1280,
+   "h": 1360,
+   "title": "B \u00b7 Reading list \u2014 list",
+   "expand": "fill"
+  },
+  "B-post.dc.html": {
+   "x": 1360,
+   "y": 3700,
+   "w": 1280,
+   "h": 2300,
+   "title": "B \u00b7 Reading list \u2014 post",
+   "expand": "fill"
+  },
+  "C-list.dc.html": {
+   "x": 0,
+   "y": 6380,
+   "w": 1280,
+   "h": 1500,
+   "title": "C \u00b7 Topics + cards \u2014 list",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "C-post.dc.html": {
+   "x": 1360,
+   "y": 6380,
+   "w": 1280,
+   "h": 2360,
+   "title": "C \u00b7 Topics + cards \u2014 post",
+   "expand": "fill"
+  },
+  "D-list.dc.html": {
+   "x": 0,
+   "y": 9120,
+   "w": 1280,
+   "h": 1400,
+   "title": "D \u00b7 Index + sidebar \u2014 list",
+   "expand": "fill"
+  },
+  "D-post.dc.html": {
+   "x": 1360,
+   "y": 9120,
+   "w": 1280,
+   "h": 2360,
+   "title": "D \u00b7 Index + sidebar \u2014 post",
+   "expand": "fill"
+  }
+ },
+ "order": [
+  "Main.dc.html",
+  "A-post.dc.html",
+  "B-list.dc.html",
+  "B-post.dc.html",
+  "C-list.dc.html",
+  "C-post.dc.html",
+  "D-list.dc.html",
+  "D-post.dc.html"
+ ],
+ "notes": {
+  "tA": {
+   "x": 0,
+   "y": -260,
+   "text": "A \u00b7 Featured + grid",
+   "kind": "title1",
+   "maxW": 2640
+  },
+  "tB": {
+   "x": 0,
+   "y": 3440,
+   "text": "B \u00b7 Reading list",
+   "kind": "title1",
+   "maxW": 2640
+  },
+  "tC": {
+   "x": 0,
+   "y": 6120,
+   "text": "C \u00b7 Topics + cards",
+   "kind": "title1",
+   "maxW": 2640
+  },
+  "tD": {
+   "x": 0,
+   "y": 8860,
+   "text": "D \u00b7 Index + sidebar",
+   "kind": "title1",
+   "maxW": 2640
+  }
+ },
+ "designSystems": []
+}

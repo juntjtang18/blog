@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Blog post — D, index and sidebar</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@600;800&amp;family=Source+Sans+3:wght@400;600&amp;display=swap">
+<style>
+body{margin:0;background:#F7F5F0}
+a{color:#1F3550;text-decoration:none}a:hover{color:#2F6CB3}
+.prose p,.prose li{font-size:19px;line-height:1.7;color:#1F3550}
+.prose h2{font-family:Manrope,system-ui,sans-serif;font-weight:800;font-size:27px;line-height:1.25;margin:24px 0 0}
+</style>
+</helmet>
+<div style="font-family:'Source Sans 3',system-ui,sans-serif;color:#1F3550;background:#F7F5F0">
+<header style="background:#E9F0F8;border-bottom:1px solid #DCE3EC">
+<div style="max-width:1152px;margin:0 auto;padding:14px 32px;display:flex;align-items:center;gap:16px;flex-wrap:wrap">
+<img src="/_blob/efac475f4fed4eb357bf3a2cfbf9f736" alt="aec-ai" style="height:30px;width:auto">
+<nav style="margin-left:auto;display:flex;gap:6px;align-items:center;flex-wrap:wrap;font-size:15px">
+<a href="#" style="padding:10px 14px">Request a Service</a>
+<a href="D-list.dc.html" aria-current="page" style="padding:10px 16px;background:#FFFFFF;border-radius:999px;font-weight:600">Blog</a>
+<a href="#" style="padding:10px 14px;color:#2F6CB3;font-weight:600">Register</a>
+<a href="#" style="padding:10px 18px;border:1px solid #DCE3EC;background:#FFFFFF;border-radius:999px;font-weight:600">Sign in</a>
+</nav>
+</div>
+</header>
+
+<div style="max-width:1152px;margin:0 auto;padding:56px 32px 0">
+<a href="D-list.dc.html" style="font-size:15px;color:#50627A">← Blog</a>
+<h1 style="margin:20px 0 0;max-width:880px;font-family:Manrope,system-ui,sans-serif;font-weight:800;font-size:48px;line-height:1.1;letter-spacing:-0.02em;text-wrap:balance">An electrical TI set, drawn by AI and checked by an engineer</h1>
+</div>
+
+<div style="max-width:1152px;margin:0 auto;padding:40px 32px 96px;display:flex;flex-wrap:wrap;gap:56px;align-items:flex-start">
+<aside style="flex:1 1 200px;max-width:240px;display:flex;flex-direction:column;gap:24px;font-size:15px">
+<div style="display:flex;align-items:center;gap:12px">
+<span aria-hidden="true" style="width:44px;height:44px;border-radius:50%;background:#E9F0F8;display:grid;place-items:center;font-weight:600">GF</span>
+<div style="display:flex;flex-direction:column"><span style="font-weight:600;font-size:16px">George Fan</span><span style="color:#50627A">Electrical engineer</span></div>
+</div>
+<dl style="margin:0;display:grid;grid-template-columns:auto 1fr;gap:10px 16px;border-top:1px solid #DCE3EC;padding-top:20px">
+<dt style="color:#50627A">Published</dt><dd style="margin:0">Dec 18, 2026</dd>
+<dt style="color:#50627A">Reading</dt><dd style="margin:0">6 min</dd>
+<dt style="color:#50627A">Topic</dt><dd style="margin:0"><a href="#" style="color:#2F6CB3">Electrical</a></dd>
+</dl>
+<div style="display:flex;flex-direction:column;gap:8px;border-top:1px solid #DCE3EC;padding-top:20px">
+<span style="color:#50627A">Share</span>
+<div style="display:flex;gap:16px"><a href="#">Copy link</a><a href="#">LinkedIn</a><a href="#">X</a></div>
+</div>
+</aside>
+
+<article class="prose" style="flex:999 1 560px;min-width:0;max-width:720px;display:flex;flex-direction:column;gap:20px">
+<p style="margin:0;font-size:21px;line-height:1.55;color:#2C4466">From a floor plan and a few answers to a full set of sheets: what the AI drew, what the engineer changed, and why.</p>
+<figure style="margin:8px 0;display:flex;flex-direction:column;gap:10px">
+<div style="background:#FFFFFF;border:1px solid #DCE3EC;border-radius:20px;overflow:hidden;aspect-ratio:3/2;display:flex"><img src="/_blob/b5ae1626dbc7a749d1a951808688b1c2" alt="AI-drawn main floor electrical plan" style="width:100%;height:100%;object-fit:contain;padding:20px;box-sizing:border-box"></div>
+<figcaption style="font-size:15px;color:#50627A">The main floor plan, first pass.</figcaption>
+</figure>
+<p style="margin:0">A tenant improvement job starts with a floor plan and a short list of what the space is for. That is all the AI gets too. It reads the plan, places the receptacles and lights by the room's use, and draws the sheets an electrical set needs.</p>
+<h2>What the AI drew</h2>
+<p style="margin:0">The first pass came back with the plan, the lighting layout, the panel schedule and the details sheet. Every circuit on the plan has its line in the schedule, and every fixture on the lighting sheet has its type in the legend.</p>
+<ul style="margin:0;padding-left:24px;display:flex;flex-direction:column;gap:6px">
+<li>Receptacles placed by room use, counters and desks first</li>
+<li>Lighting laid out to the ceiling grid</li>
+<li>Panel schedule filled from the plan, loads summed</li>
+</ul>
+<h2>What the engineer changed</h2>
+<p style="margin:0">The engineer reviews every sheet before it goes out. On this job the changes were small: one circuit moved to balance the panel, and a note added for an existing feeder the plan did not show.</p>
+<p style="margin:0">That split is the point. Drawing is most of the hours on a small job; judgement is what the client pays an engineer for.</p>
+
+<div style="margin-top:24px;background:#FFFFFF;border:1px solid #DCE3EC;border-radius:20px;padding:24px;display:flex;gap:16px;align-items:flex-start">
+<span aria-hidden="true" style="flex:0 0 52px;height:52px;border-radius:50%;background:#E9F0F8;display:grid;place-items:center;font-weight:600;font-size:17px">GF</span>
+<div style="display:flex;flex-direction:column;gap:6px"><p style="margin:0;font-family:Manrope,system-ui,sans-serif;font-weight:600;font-size:18px">George Fan</p><p style="margin:0;font-size:16px;line-height:1.55;color:#50627A">[ONE LINE ABOUT THE AUTHOR]</p><a href="#" style="font-size:15px;color:#2F6CB3">All posts by George</a></div>
+</div>
+
+<nav aria-label="More posts" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr));gap:16px;margin-top:16px">
+<a href="#" style="display:flex;flex-direction:column;gap:6px;padding:18px 20px;border:1px solid #DCE3EC;border-radius:16px"><span style="font-size:14px;color:#50627A">← Older</span><span style="font-family:Manrope,system-ui,sans-serif;font-weight:600;font-size:17px;line-height:1.3">Panel schedules the AI fills in, and the ones we still check by hand</span></a>
+<a href="D-list.dc.html" style="display:flex;flex-direction:column;gap:6px;padding:18px 20px;border:1px solid #DCE3EC;border-radius:16px;text-align:right"><span style="font-size:14px;color:#50627A">All posts →</span><span style="font-family:Manrope,system-ui,sans-serif;font-weight:600;font-size:17px;line-height:1.3">Back to the blog</span></a>
+</nav>
+</article>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":2360}}'>
+class Component extends DCLogic {
+renderVals() { return {}; }
+}
+</script>
+</body>
+</html>
