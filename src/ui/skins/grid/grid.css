@@ -1,0 +1,35 @@
+/* Skin A · Featured + grid */
+.bl-grid { display: flex; flex-direction: column; gap: 56px; }
+
+.bl-feature { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(420px, 100%), 1fr)); gap: 40px; align-items: center; }
+.bl-feature .bl-cover { aspect-ratio: 3 / 2; }
+.bl-feature .bl-cover img { padding: 16px; }
+.bl-feature-text { display: flex; flex-direction: column; gap: 16px; }
+.bl-feature-title { margin: 0; font-family: var(--bl-head); font-weight: 800; font-size: 38px; line-height: 1.15; letter-spacing: -0.015em; text-wrap: balance; }
+.bl-feature:hover .bl-feature-title, .bl-card:hover .bl-card-title { color: var(--bl-link); }
+
+.bl-latest { display: flex; flex-direction: column; gap: 24px; border-top: 1px solid var(--bl-line); padding-top: 40px; }
+.bl-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr)); gap: 40px 32px; }
+.bl-card { display: flex; flex-direction: column; gap: 10px; }
+.bl-card .bl-cover { aspect-ratio: 16 / 10; margin-bottom: 4px; }
+.bl-cover--none { background: var(--bl-tint); align-items: flex-end; padding: 20px; }
+.bl-cover--none span { font-family: var(--bl-head); font-weight: 800; font-size: 26px; line-height: 1.1; color: var(--bl-ink2); }
+.bl-card-title { margin: 0; font-family: var(--bl-head); font-weight: 600; font-size: 21px; line-height: 1.3; }
+
+.bl-grid .bl-article { display: flex; flex-direction: column; align-items: center; gap: 40px; }
+.bl-grid .bl-col { width: 100%; max-width: 720px; }
+.bl-grid .bl-post-head { display: flex; flex-direction: column; gap: 18px; }
+.bl-grid .bl-post-head .bl-title { font-size: 46px; }
+.bl-grid .bl-post-head .bl-lead { font-size: 21px; line-height: 1.5; }
+.bl-cover--wide { width: 100%; max-width: 1040px; aspect-ratio: 16 / 9; }
+.bl-cover--wide img { padding: 24px; }
+.bl-grid .bl-post-foot { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; border-top: 1px solid var(--bl-line); padding-top: 24px; }
+.bl-more { margin-top: 8px; }
+
+@media (max-width: 640px) {
+  .bl-grid { gap: 40px; }
+  .bl-feature { gap: 20px; }
+  .bl-feature-title { font-size: 28px; }
+  .bl-grid .bl-post-head .bl-title { font-size: 34px; }
+  .bl-grid .bl-article { gap: 28px; }
+}

@@ -1,0 +1,34 @@
+{
+  "name": "@langgo/blog",
+  "version": "0.1.0",
+  "description": "A blog any site adds with three objects: a store, its site, a frame. List, post, topic and author pages in three skins, RSS, sitemap.",
+  "license": "MIT",
+  "type": "module",
+  "repository": { "type": "git", "url": "git+https://github.com/juntjtang18/blog.git" },
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "exports": {
+    ".": { "types": "./dist/index.d.ts", "default": "./dist/index.js" }
+  },
+  "files": ["dist", "README.md"],
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "build": "tsc -p tsconfig.json && node scripts/copy-css.mjs",
+    "prepare": "npm run build",
+    "typecheck": "tsc --noEmit",
+    "test": "node --import tsx --test \"test/**/*.test.ts\"",
+    "example": "tsx example/server.ts"
+  },
+  "dependencies": {
+    "marked": "^18.4.2"
+  },
+  "peerDependencies": {
+    "fastify": "^5.0.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.7",
+    "fastify": "^5.12.8",
+    "tsx": "^4.23.15",
+    "typescript": "^5.9.3"
+  }
+}

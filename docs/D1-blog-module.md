@@ -1,6 +1,6 @@
 # D1 · blog — A shared blog module
 
-**Status:** 2026-12-21, open questions answered; no code yet
+**Status:** 2026-12-21, built on `dev` (ecmonster/aec-ai#91); not released yet
 **Package:** `@langgo/blog` · repo [juntjtang18/blog](https://github.com/juntjtang18/blog), released by tag on `main`
 **Skins:** A, D and B of [the four designs](https://claude.ai/artifact/DG3jsuzP79n4hufLcBqMw4) (sources in [design/project/](../design/project/))
 **First host:** aec-ai, whose `src/blog` (PR ecmonster/aec-ai#90) this package replaces
@@ -204,7 +204,7 @@ src/
   data/       post-store.ts (interface) · file-store.ts
   model/      post.ts · author.ts · post-shelf.ts
   business/   blog.ts
-  ui/         blog-pages.ts · blog-routes.ts · blog-skin.ts (interface)
+  ui/         blog-pages.ts · blog-routes.ts · blog-skin.ts (interfaces) · parts.ts (pieces every skin shares) · html.ts · markdown.ts · base.css
   ui/skins/   grid/ (grid-skin.ts · grid.css) · index/ (index-skin.ts · index.css) · reading/ (reading-skin.ts · reading.css)
   index.ts    the package's exports
 ```
@@ -274,7 +274,9 @@ sequenceDiagram
 - **10 posts a page**, the featured post counted.
 - **Reading time** = words ÷ 220, rounded up, at least 1 minute.
 - **Related posts** = up to 3 newest posts of the same topic, then the newest of the rest.
-- **Stylesheets:** each skin ships its own, served at `/blog/assets/{skin}.css`; both use only `--ui-*` colours.
+- **Stylesheets:** `base.css` (what every skin shares) and one for each skin, served at `/blog/assets/{name}.css` with no-cache + ETag like pictures; all use only `--ui-*` colours, headings `--ui-font-heading`.
+- **Pictures in a post** are written `media/{file}`: relative to the post's address, so they work at any mount path.
+- **The frame's `page()`** may be async, so a host can read the signed-in user there.
 - **Adding a skin** is a new class that meets `BlogSkin` plus its stylesheet, listed in the package's skins. No other class changes.
 
 ## 8. Plan

@@ -1,0 +1,79 @@
+/* @langgo/blog — what every skin shares. Colours are ui-kit's --ui-* tokens, so the blog follows the host's palette;
+   the fallbacks are ui-kit's Soft Blueprint, for a host without ui-kit. */
+.blog {
+  --bl-ink: var(--ui-ink, #1F3550);
+  --bl-ink2: var(--ui-ink2, #2C4466);
+  --bl-muted: var(--ui-muted, #50627A);
+  --bl-line: var(--ui-line, #DCE3EC);
+  --bl-line2: var(--ui-line2, #E6EBF1);
+  --bl-surface: var(--ui-surface, #FFFFFF);
+  --bl-soft: var(--ui-soft, #F4F8FC);
+  --bl-tint: var(--ui-d1, #E9F0F8);
+  --bl-link: var(--ui-d3, #2F6CB3);
+  --bl-radius: var(--ui-radius-card, 20px);
+  --bl-head: var(--ui-font-heading, inherit);
+  box-sizing: border-box;
+  max-width: 1152px;
+  margin: 0 auto;
+  padding: 56px 32px 96px;
+  color: var(--bl-ink);
+}
+.blog *, .blog *::before, .blog *::after { box-sizing: inherit; }
+.blog a { color: inherit; text-decoration: none; }
+.blog a:hover { color: var(--bl-link); }
+.blog img { display: block; max-width: 100%; }
+
+.bl-title { margin: 0; font-family: var(--bl-head); font-weight: 800; font-size: 44px; line-height: 1.1; letter-spacing: -0.02em; text-wrap: balance; }
+.bl-lead { margin: 0; font-size: 19px; line-height: 1.55; color: var(--bl-ink2); }
+.bl-meta { margin: 0; font-size: 15px; line-height: 1.4; color: var(--bl-muted); }
+.blog .bl-meta a { color: var(--bl-muted); }
+.blog .bl-meta a:hover { color: var(--bl-link); }
+.bl-desc { margin: 0; font-size: 17px; line-height: 1.5; color: var(--bl-muted); }
+.bl-label { margin: 0; font-family: var(--bl-head); font-weight: 600; font-size: 15px; color: var(--bl-muted); }
+.bl-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+.bl-head > div { display: flex; flex-direction: column; gap: 8px; }
+.bl-rss { display: inline-flex; gap: 6px; align-items: center; font-size: 15px; color: var(--bl-muted); }
+.blog .bl-rss { color: var(--bl-muted); }
+
+.bl-cover { background: var(--bl-surface); border: 1px solid var(--bl-line); border-radius: var(--bl-radius); overflow: hidden; display: flex; }
+.bl-cover img { width: 100%; height: 100%; object-fit: contain; padding: 14px; }
+.bl-topic { align-self: flex-start; font-size: 14px; font-weight: 600; padding: 5px 12px; border-radius: 999px; background: var(--bl-tint); }
+
+.bl-avatar { flex: none; width: 40px; height: 40px; border-radius: 50%; background: var(--bl-tint); color: var(--bl-ink); display: grid; place-items: center; font-weight: 600; font-size: 15px; object-fit: cover; }
+.bl-avatar--lg { width: 52px; height: 52px; font-size: 17px; }
+.bl-by { display: flex; align-items: center; gap: 12px; }
+.bl-name { font-weight: 600; font-size: 16px; }
+
+.bl-prose { display: flex; flex-direction: column; gap: 20px; font-size: 19px; line-height: 1.7; color: var(--bl-ink); }
+.bl-prose > * { margin: 0; }
+.bl-prose h2 { font-family: var(--bl-head); font-weight: 800; font-size: 28px; line-height: 1.25; margin-top: 16px; scroll-margin-top: 24px; }
+.bl-prose h3 { font-family: var(--bl-head); font-weight: 600; font-size: 21px; line-height: 1.3; margin-top: 8px; }
+.bl-prose a { color: var(--bl-link); text-decoration: underline; text-underline-offset: 3px; }
+.bl-prose ul, .bl-prose ol { padding-left: 1.3em; display: flex; flex-direction: column; gap: 6px; }
+.bl-prose img, .bl-prose video { max-width: 100%; height: auto; border: 1px solid var(--bl-line); border-radius: var(--bl-radius); background: var(--bl-surface); }
+.bl-prose iframe { width: 100%; aspect-ratio: 16 / 9; height: auto; border: 0; border-radius: var(--bl-radius); }
+.bl-prose blockquote { border-left: 3px solid var(--bl-line); padding-left: 24px; font-family: var(--bl-head); font-weight: 600; font-size: 23px; line-height: 1.4; color: var(--bl-ink2); }
+.bl-prose blockquote p { margin: 0; }
+.bl-prose code { font-size: 0.9em; padding: 1px 5px; border-radius: 6px; background: var(--bl-soft); }
+.bl-prose pre { overflow-x: auto; padding: 16px; font-size: 15px; line-height: 1.5; background: var(--bl-surface); border: 1px solid var(--bl-line); border-radius: var(--bl-radius); }
+.bl-prose pre code { padding: 0; background: none; }
+.bl-prose table { border-collapse: collapse; width: 100%; font-size: 16px; display: block; overflow-x: auto; }
+.bl-prose th, .bl-prose td { border: 1px solid var(--bl-line); padding: 8px 12px; text-align: left; }
+.bl-prose hr { border: 0; border-top: 1px solid var(--bl-line); }
+
+.bl-share { display: flex; gap: 16px; flex-wrap: wrap; font-size: 15px; color: var(--bl-muted); }
+.bl-share > div { display: flex; gap: 16px; flex-wrap: wrap; }
+.bl-pager { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding-top: 24px; font-weight: 600; font-size: 16px; }
+.blog .bl-pager a { color: var(--bl-link); }
+.bl-next { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr)); gap: 16px; }
+.bl-next a { display: flex; flex-direction: column; gap: 6px; }
+.bl-next--end { text-align: right; }
+.bl-next-title { font-family: var(--bl-head); font-weight: 600; font-size: 18px; line-height: 1.3; }
+.bl-rule { border-top: 1px solid var(--bl-line); padding-top: 28px; }
+
+@media (max-width: 640px) {
+  .blog { padding: 32px 20px 64px; }
+  .bl-title { font-size: 34px; }
+  .bl-prose { font-size: 18px; }
+  .bl-prose h2 { font-size: 24px; }
+}
