@@ -1,6 +1,6 @@
 # D1 · blog — A shared blog module
 
-**Status:** 2026-12-21, design for review (no code yet)
+**Status:** 2026-12-21, design agreed, no code yet
 **Package:** `@langgo/blog` · repo [juntjtang18/blog](https://github.com/juntjtang18/blog), released by tag on `main`
 **Skins:** A, D and B of [the four designs](https://claude.ai/artifact/DG3jsuzP79n4hufLcBqMw4) (sources in [design/project/](../design/project/))
 **First host:** aec-ai, whose `src/blog` (PR ecmonster/aec-ai#90) this package replaces
@@ -39,7 +39,7 @@ Both skins draw the same pages, from the same data:
 | Picture | `/blog/media/{file}` | One picture a post shows |
 | Feeds | `/blog/rss.xml`, `/blog/sitemap.xml` | Every live post (no skin) |
 
-Which skin a page is in is the host's answer, through its `Frame` (§5). aec-ai gives each site skin a blog skin, so the blog follows the skin a reader picks in Appearance and needs no setting of its own. An id the package does not know gives skin A, with a warning in the log.
+Which skin a page is in is the host's answer, through its `Frame` (§5). aec-ai gives each site skin a blog skin (decided 2026-12-21: Workbench → A, Conversation → D, Drafting → B), so the blog follows the skin a reader picks in Appearance and needs no setting of its own. An id the package does not know gives skin A, with a warning in the log.
 
 Every page carries a canonical link and link-preview tags (title, description, cover). Colours come from the host's palette: both skins' stylesheets use only ui-kit's `--ui-*` colours.
 
@@ -66,7 +66,7 @@ erDiagram
     string topic "one topic a post"
     string cover "a picture in media/"
     string cover_alt
-    bool featured "the large post on the list page"
+    bool featured "skin A's large post; none flagged: the newest"
     bool draft "hidden while true"
     text body "Markdown"
   }
@@ -79,7 +79,7 @@ erDiagram
   }
 ```
 
-A topic is a value on a post, not a table: the topic page and the counts come from the posts. Worked out on each request, never stored: reading time, topic counts, related posts, older and newer, the feeds.
+A post has one topic and no tags (decided 2026-12-21). A topic is a value on a post, not a table: the topic page and the counts come from the posts. Worked out on each request, never stored: reading time, topic counts, related posts, older and newer, the feeds.
 
 **Example**
 
@@ -270,6 +270,7 @@ sequenceDiagram
 
 - **Pictures** are sent with `cache-control: no-cache` and an ETag. A browser asks each time and gets a short "not changed" reply, so a replaced picture shows at once, not after a day.
 - **Markdown** is drawn with `marked`, HTML in a post as written: posts come from the host's own repo, the same trust as its code.
+- **Featured:** skin A's large post is the newest post with `featured: true`; with none flagged, the newest post. A flag that is never set costs nothing, and the newest-post fallback means a site never has to think about it. (Asked 2026-12-21, left to this design.)
 - **10 posts a page**, the featured post counted.
 - **Reading time** = words ÷ 220, rounded up, at least 1 minute.
 - **Related posts** = up to 3 newest posts of the same topic, then the newest of the rest.
@@ -279,7 +280,7 @@ sequenceDiagram
 ## 8. Plan
 
 1. **Package** (this repo): the classes of §4, extracted from aec-ai's `src/blog`, with skins A, D and B drawn from the designs; unit tests on `Post`, `PostShelf` and `FileStore` (fixtures), one route test per page on a bare Fastify app. Release `v0.1.0` by tag on `main`.
-2. **aec-ai adopts it** (an aec-ai issue of its own): add the package, write `SiteFrame` with a blog skin for each site skin, move its posts folder, remove `src/blog` and `blog.css`, keep its banned-words test.
+2. **aec-ai adopts it** (an aec-ai issue of its own): give its test and prod hosts read access to this private repo (a deploy key and the insteadOf rule each host already uses for private packages), add the package, write `SiteFrame` with a blog skin for each site skin, move its posts folder, remove `src/blog` and `blog.css`, keep its banned-words test.
 
 ## 9. Done when
 
@@ -289,12 +290,12 @@ sequenceDiagram
 - A request in each skin shows that design's pages (A, D or B), on desktop and phone, in the host's palette.
 - Swapping the skin changes no data and no address.
 
-## 10. Questions
+## 10. Decided 2026-12-21
 
-1. **aec-ai's mapping:** which blog skin for each site skin? Suggested: Workbench → A, Conversation → D, Drafting → B.
-2. **Topic or tags:** one `topic` a post (as here), which gives clean counts?
-3. **Featured:** the `featured` flag, falling back to the newest post? Or always the newest?
-4. **Visibility:** the repo is private. A private package needs a deploy key on every host that installs it; event-bus-client, the other personal package, is public. Public too?
+1. **aec-ai's blog skins:** Workbench → A, Conversation → D, Drafting → B.
+2. **Topic, no tags:** one `topic` a post.
+3. **Featured:** the `featured` flag, falling back to the newest post (§7).
+4. **Visibility:** the repo stays private for now; each host that installs the package needs a deploy key (§8).
 
 ## 11. Left out
 
