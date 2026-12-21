@@ -73,3 +73,13 @@ test('authors: checked, saved, listed by name, removed', async () => {
   assert.equal(await editor.removeAuthor('zed'), true);
   assert.equal(await editor.removeAuthor('zed'), false);
 });
+
+test('the site\'s word rules run on what readers see, posts and authors alike', async () => {
+  const store = new MemoryStore();
+  const wording = (text: string) => (text.includes('cheap') ? '"cheap" is not a word the site uses.' : null);
+  const editor = new BlogEditor({ store, now: () => TODAY, wording });
+  assert.deepEqual(await editor.save(input({ body: 'A cheap set' }), 'ann'), { problems: ['"cheap" is not a word the site uses.'] });
+  assert.deepEqual(await editor.saveAuthor({ id: 'ann', name: 'Ann', bio: 'Draws cheap' }, 'ann'), { problems: ['"cheap" is not a word the site uses.'] });
+  assert.deepEqual(await editor.save(input(), 'ann'), { saved: 'first' });
+  assert.equal((await store.all()).length, 1);
+});

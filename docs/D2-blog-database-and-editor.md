@@ -169,7 +169,7 @@ classDiagram
 |---|---|---|---|
 | UI | `EditorRoutes` | The controller: maps each editor address (§4) to one `BlogEditor` call, then `EditorPages` or a JSON answer | Rules, SQL, HTML strings; deciding who may use it |
 | UI | `EditorPages` | Draws the editor's pages from the page models it is handed, in the host's frame, and the preview (the body as the post page draws it, picture paths pointed at the blog); `editor.js` calls the editor's addresses (save, preview, upload) | Reads the store or calls `BlogEditor` |
-| Business | `BlogEditor` | Every writer's action: builds the models from what was sent, asks them for problems, saves through the store, hands back page models. Moving a post not yet live = save under the new address, then remove the old | HTML, HTTP, SQL, who may write |
+| Business | `BlogEditor` | Every writer's action: builds the models from what was sent, asks them (and the host's own word rules, `wording`, when given) for problems, saves through the store, hands back page models. Moving a post not yet live = save under the new address, then remove the old | HTML, HTTP, SQL, who may write |
 | Model | `Post` | One post and its rules: live on a day, its state (Draft, Scheduled, Live), what is missing or wrong (title, date, address), whether its address may change (§4) | I/O, the clock (it is given `today`) |
 | Model | `Author` | One author and its rules: an id and a name | I/O |
 | Model | `PictureFile` | One picture and its rules: its name, type from the name (png, jpg, gif, webp, svg) and size (10 MB) | I/O |
@@ -239,6 +239,7 @@ app.register(async (scope) => {
 | Its migrations runner | Runs `BLOG_MIGRATIONS` (`blog_1_posts`, `blog_2_authors`, `blog_3_pictures`) once, like its own |
 | A guard | Around `EditorRoutes`: who may write |
 | `by(request)` | The writer's name for `updated_by` |
+| `wording(text)` (optional) | The site's own word rules: what to fix in a post's or author's text, or null; a save with a problem is refused |
 | An editor frame | `page(content, request)`: the host's page around the editor |
 
 ## 6. aec-ai
@@ -246,7 +247,7 @@ app.register(async (scope) => {
 - **Store:** `BLOG_MIGRATIONS` join its migrations; `MySqlStore(pool)` when the copy has a database, `MemoryStore` when not.
 - **A role for writing posts: `blog-editor`.** An account holds many roles (account-core v0.3.0, its D2), so the guard asks for `blog-editor` alone, and each admin is granted it as well. A writer who is not an admin is granted only `blog-editor`; the role script grants and revokes one role.
 - **Where it sits:** `/admin/blog`, a **Blog** tab among the admin tabs. Each tab shows to the role it needs, and the top bar's Admin link shows when the account holds any of them, taking it to the first tab it opens; a `blog-editor` alone sees only Blog.
-- `by` = the account's email.
+- `by` = the account's email; `wording` = its one word check (`bannedWord`, A0 §15.3), so a post is checked before it is stored, as every customer-visible text is.
 - The site's posts folder (`src/blog/data/posts/`) and its build copy step go; the banned-words check reads the database's posts (an e2e on the MySQL test database). There are no posts to move: the folder holds none.
 - aec-ai's own code follows the same layers: the frame and the guard are UI; it adds no business or data code for the blog.
 

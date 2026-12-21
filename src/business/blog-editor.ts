@@ -49,6 +49,7 @@ export interface AuthorsView {
 export interface BlogEditorOptions {
   store: PostStore;
   now?: () => Date; // the clock; tests set it
+  wording?: (text: string) => string | null; // the site's own word rules: what to fix in this text, or null
 }
 
 // One line of text from a form: trimmed, on one line; empty is none.
@@ -60,10 +61,12 @@ const optional = (v: unknown) => line(v) || undefined;
 export class BlogEditor {
   private readonly store: PostStore;
   private readonly now: () => Date;
+  private readonly wording: (text: string) => string | null;
 
-  constructor({ store, now = () => new Date() }: BlogEditorOptions) {
+  constructor({ store, now = () => new Date(), wording = () => null }: BlogEditorOptions) {
     this.store = store;
     this.now = now;
+    this.wording = wording;
   }
 
   // Every post, drafts and scheduled ones too, each with its state.
@@ -91,7 +94,7 @@ export class BlogEditor {
     const was = line(input.was) || null;
     const posts = await this.store.all();
     const before = was ? posts.find((p) => p.slug === was) : undefined;
-    const problems = new Post(record).problems();
+    const problems = [...new Post(record).problems(), ...this.wordingOf(record.title, record.description, record.topic, record.coverAlt, record.body)];
     if (was && !before) problems.push('This post is no longer there: open it again from the list.');
     if (before && !new Post(before).canMoveTo(record.slug, this.today())) problems.push('A live post keeps its address.');
     if (record.slug !== was && posts.some((p) => p.slug === record.slug)) problems.push('Another post has this address.');
@@ -115,7 +118,7 @@ export class BlogEditor {
 
   async saveAuthor(input: AuthorInput, by: string): Promise<SaveAnswer> {
     const record: AuthorRecord = { id: line(input.id), name: line(input.name), role: optional(input.role), bio: optional(input.bio), photo: optional(input.photo) };
-    const problems = new Author(record).problems();
+    const problems = [...new Author(record).problems(), ...this.wordingOf(record.name, record.role, record.bio)];
     if (problems.length) return { problems };
     await this.store.saveAuthor(record, by, this.now());
     return { saved: record.id };
@@ -140,6 +143,12 @@ export class BlogEditor {
     if (!(await this.store.pictures()).some((p) => p.file === file)) return false;
     await this.store.removePicture(file);
     return true;
+  }
+
+  // What the site's word rules find in the texts readers will see.
+  private wordingOf(...texts: (string | undefined)[]): string[] {
+    const problem = this.wording(texts.filter(Boolean).join('\n'));
+    return problem ? [problem] : [];
   }
 
   private today(): string {

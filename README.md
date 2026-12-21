@@ -7,7 +7,7 @@ Design: [docs/D1-blog-module.md](docs/D1-blog-module.md) (the blog) · [docs/D2-
 ## Add it to a site
 
 ```bash
-npm install github:juntjtang18/blog#v0.2.0
+npm install github:juntjtang18/blog#v0.2.1
 ```
 
 ```ts
@@ -52,7 +52,7 @@ await app.register(blogRoutes(new Blog({ store }), pages));
 await app.register(async (scope) => {
   scope.addHook('preHandler', requireRole('blog-editor'));
   const editor = new EditorRoutes(
-    new BlogEditor({ store }),
+    new BlogEditor({ store, wording: (text) => siteWordCheck(text) }),   // wording (optional): what to fix in a text, or null
     new EditorPages({ site, frame: adminFrame, path: '/admin/blog' }),   // adminFrame: { page(content, request) }
     (request) => request.principal.email,                                 // the name each save is kept under
   );
@@ -127,4 +127,4 @@ npm run example   # a demo host on http://localhost:3040/blog (?skin=grid|index|
 
 The code follows A2: `ui/` → `business/` → `data/`, with `model/` (one object and its rules, no I/O) beside them and `shared/` for what every layer may use. `test/boundary.test.ts` fails the build when a file imports a layer above its own.
 
-Released by tag on `main` (`v0.2.0`); hosts install the tag, and `prepare` builds `dist/` on install.
+Released by tag on `main` (`v0.2.1`); hosts install the tag, and `prepare` builds `dist/` on install.
