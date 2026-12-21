@@ -2,7 +2,7 @@
 
 **Status:** 2026-12-21, design for review (no code yet)
 **Package:** `@langgo/blog` · repo [juntjtang18/blog](https://github.com/juntjtang18/blog), released by tag on `main`
-**Skins:** A and B of [the four designs](https://claude.ai/artifact/DG3jsuzP79n4hufLcBqMw4) (sources in [design/project/](../design/project/))
+**Skins:** A, D and B of [the four designs](https://claude.ai/artifact/DG3jsuzP79n4hufLcBqMw4) (sources in [design/project/](../design/project/))
 **First host:** aec-ai, whose `src/blog` (PR ecmonster/aec-ai#90) this package replaces
 **Follows:** A2 design and coding principles (three layers, one owner per rule, the view never reads data)
 
@@ -15,16 +15,17 @@ Any of our sites gets a blog by adding one package and three objects: a store th
 | aec-ai's blog is code inside aec-ai (`src/blog`) | aec-ai's blog is `@langgo/blog`, and any other site can add the same package |
 | The blog code knows aec-ai's top bar and name | The host gives a `Frame` and a `site` |
 | Posts are read from one fixed folder | The host gives a `PostStore`; `FileStore(dir)` ships with the package |
-| One plain list and a plain post page | Two blog skins, each a whole design: A (featured + grid) and B (reading list) (§2) |
+| One plain list and a plain post page | Three blog skins, each a whole design: A (featured + grid), D (index + sidebar) and B (reading list) (§2) |
 | Pictures are kept by browsers for a day | Pictures are checked against the server on every view (§7) |
 
 ## 2. Skins and pages
 
-The four designs were reviewed on 2026-12-21. Decided: the blog has **skins**, and each skin is one whole design, list and post page together. Two ship: **A** and **B**. A skin is to the blog what a site skin is to the site (aec-ai D10): the whole look, not one page.
+The four designs were reviewed on 2026-12-21. Decided: the blog has **skins**, and each skin is one whole design, list and post page together. Three ship: **A**, **D** and **B**. A skin is to the blog what a site skin is to the site (aec-ai D10): the whole look, not one page.
 
 | Skin | Id | List page | Post page |
 |---|---|---|---|
 | A · Featured + grid | `grid` | The featured post large (cover, title, description, author, date, reading time), then the rest as cards with covers in a grid | Centred column: topic, title, description, author and date; the cover wide; the post; topic and share links; "More posts" as three cards |
+| D · Index + sidebar | `index` | A side column with the topics and their counts and the follow links (RSS); the posts as rows, a small cover on the right | Title over the page; a side column with the author, date, reading time, topic and share links; the post with its cover; an author box and older / all posts at the end |
 | B · Reading list | `reading` | Text only: posts grouped by year, the date on the left, title and description on the right | The post in a reading column, with "On this page" (its headings) beside it; older and newer at the end |
 
 Both skins draw the same pages, from the same data:
@@ -170,6 +171,7 @@ classDiagram
     +post(view, site) html
   }
   class GridSkin
+  class IndexSkin
   class ReadingSkin
   PostStore <|.. FileStore
   Blog --> PostStore
@@ -179,6 +181,7 @@ classDiagram
   BlogPages --> Frame
   BlogPages --> BlogSkin
   BlogSkin <|.. GridSkin
+  BlogSkin <|.. IndexSkin
   BlogSkin <|.. ReadingSkin
   blogRoutes --> Blog
   blogRoutes --> BlogPages
@@ -193,7 +196,7 @@ classDiagram
 | Business | `Blog` | Reads the store, builds the shelf for today, answers each page's view | HTML, HTTP |
 | UI | `BlogPages` | Asks the `Frame` for the skin, has that skin draw the view, hands the result to the `Frame`; draws RSS and sitemap | Reads the store; knows any skin's markup |
 | UI | `BlogSkin` | The interface every skin meets: an id, a stylesheet, a list page and a post page | Reads the store; knows the host |
-| UI | `GridSkin`, `ReadingSkin` | Skins A and B | Branches on another skin |
+| UI | `GridSkin`, `IndexSkin`, `ReadingSkin` | Skins A, D and B | Branches on another skin |
 | UI | `blogRoutes` | Fastify controller: maps each address to `Blog`, then `BlogPages` | Rules, HTML |
 
 ```text
@@ -202,7 +205,7 @@ src/
   model/      post.ts · author.ts · post-shelf.ts
   business/   blog.ts
   ui/         blog-pages.ts · blog-routes.ts · blog-skin.ts (interface)
-  ui/skins/   grid/ (grid-skin.ts · grid.css) · reading/ (reading-skin.ts · reading.css)
+  ui/skins/   grid/ (grid-skin.ts · grid.css) · index/ (index-skin.ts · index.css) · reading/ (reading-skin.ts · reading.css)
   index.ts    the package's exports
 ```
 
@@ -219,7 +222,7 @@ const blog = new Blog({ store: new FileStore(new URL('./blog/posts/', import.met
 // 2. The site, and 3. its frame
 class SiteFrame implements Frame {
   // The blog skin for this request: aec-ai gives each site skin one
-  skin(request) { return BLOG_SKIN[appearanceOf(request).skin]; }   // e.g. { workbench: 'grid', drafting: 'reading', ... }
+  skin(request) { return BLOG_SKIN[appearanceOf(request).skin]; }   // e.g. { workbench: 'grid', conversation: 'index', drafting: 'reading' }
   page(content, request) {
     return layout({ title: content.title, head: content.head, body: appBar(userOf(request)) + content.body });
   }
@@ -275,7 +278,7 @@ sequenceDiagram
 
 ## 8. Plan
 
-1. **Package** (this repo): the classes of §4, extracted from aec-ai's `src/blog`, with skins A and B drawn from the designs; unit tests on `Post`, `PostShelf` and `FileStore` (fixtures), one route test per page on a bare Fastify app. Release `v0.1.0` by tag on `main`.
+1. **Package** (this repo): the classes of §4, extracted from aec-ai's `src/blog`, with skins A, D and B drawn from the designs; unit tests on `Post`, `PostShelf` and `FileStore` (fixtures), one route test per page on a bare Fastify app. Release `v0.1.0` by tag on `main`.
 2. **aec-ai adopts it** (an aec-ai issue of its own): add the package, write `SiteFrame` with a blog skin for each site skin, move its posts folder, remove `src/blog` and `blog.css`, keep its banned-words test.
 
 ## 9. Done when
@@ -283,12 +286,12 @@ sequenceDiagram
 - A host adds the package, the three objects and one `register` line, and every page of §2 works.
 - Swapping `FileStore` for another `PostStore` changes no other line.
 - A post with a future date or `draft: true` gives 404; bad data in one post leaves the others showing.
-- A request in skin A shows design A's pages and one in skin B shows design B's, on desktop and phone, in the host's palette.
+- A request in each skin shows that design's pages (A, D or B), on desktop and phone, in the host's palette.
 - Swapping the skin changes no data and no address.
 
 ## 10. Questions
 
-1. **aec-ai's mapping:** which blog skin for each site skin? Suggested: Workbench → A, Conversation → A, Drafting → B.
+1. **aec-ai's mapping:** which blog skin for each site skin? Suggested: Workbench → A, Conversation → D, Drafting → B.
 2. **Topic or tags:** one `topic` a post (as here), which gives clean counts?
 3. **Featured:** the `featured` flag, falling back to the newest post? Or always the newest?
 4. **Visibility:** the repo is private. A private package needs a deploy key on every host that installs it; event-bus-client, the other personal package, is public. Public too?
