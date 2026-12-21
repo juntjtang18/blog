@@ -1,7 +1,7 @@
 import type { FastifyRequest } from 'fastify';
 
 import type { ListView, PostView } from '../business/blog.js';
-import type { Log } from '../data/post-store.js';
+import type { Log } from '../shared/log.js';
 import type { Post } from '../model/post.js';
 import type { BlogSkin, Frame, PageContent, Site, SkinContext } from './blog-skin.js';
 import { html, xml, type Html } from './html.js';

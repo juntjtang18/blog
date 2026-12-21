@@ -1,0 +1,80 @@
+/* @langgo/blog — the editor (D2 §4). One look for every host; colours are ui-kit's --ui-* tokens, with Soft Blueprint
+   as the fallback, like the reader's pages. Accent colour only on the main button. */
+.ble {
+  --ble-ink: var(--ui-ink, #1F3550);
+  --ble-muted: var(--ui-muted, #50627A);
+  --ble-line: var(--ui-line, #DCE3EC);
+  --ble-surface: var(--ui-surface, #FFFFFF);
+  --ble-soft: var(--ui-soft, #F4F8FC);
+  --ble-accent: var(--ui-d3, #2F6CB3);
+  --ble-radius: 10px;
+  box-sizing: border-box;
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 32px 32px 80px;
+  color: var(--ble-ink);
+  font-size: 16px;
+}
+.ble *, .ble *::before, .ble *::after { box-sizing: inherit; }
+.ble h1 { margin: 4px 0 8px; font-family: var(--ui-font-heading, inherit); font-size: 32px; line-height: 1.15; }
+.ble h2 { margin: 40px 0 12px; font-family: var(--ui-font-heading, inherit); font-size: 22px; }
+.ble a { color: var(--ble-accent); }
+.ble-muted { color: var(--ble-muted); font-size: 14px; }
+.ble-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 24px; }
+.ble-head > p, .ble-head > h1 { flex-basis: 100%; margin-bottom: 0; }
+.ble-head > h1 + p { margin-top: 0; }
+.ble-actions { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+
+.ble-btn { display: inline-flex; align-items: center; gap: 6px; padding: 9px 18px; border: 1px solid var(--ble-accent); border-radius: 999px;
+  background: var(--ble-accent); color: #fff; font: inherit; font-weight: 600; text-decoration: none; cursor: pointer; }
+.ble a.ble-btn { color: #fff; }
+.ble-btn--quiet { background: var(--ble-surface); border-color: var(--ble-line); color: var(--ble-ink); font-weight: 400; }
+
+.ble-table { width: 100%; border-collapse: collapse; background: var(--ble-surface); border: 1px solid var(--ble-line); border-radius: var(--ble-radius); }
+.ble-table th, .ble-table td { padding: 12px 14px; text-align: left; vertical-align: top; border-bottom: 1px solid var(--ble-line); }
+.ble-table th { font-size: 13px; font-weight: 600; color: var(--ble-muted); background: var(--ble-soft); }
+.ble-table td a { font-weight: 600; text-decoration: none; }
+.ble-state { display: inline-block; padding: 2px 10px; border-radius: 999px; font-size: 13px; border: 1px solid var(--ble-line); background: var(--ble-soft); }
+.ble-state--live { font-weight: 600; }
+.ble-empty { padding: 32px; text-align: center; background: var(--ble-surface); border: 1px dashed var(--ble-line); border-radius: var(--ble-radius); }
+
+.ble-form, .ble-author { display: flex; flex-direction: column; gap: 16px; }
+.ble-author { padding: 20px; margin-bottom: 16px; background: var(--ble-surface); border: 1px solid var(--ble-line); border-radius: var(--ble-radius); }
+.ble-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px 20px; }
+.ble-wide { grid-column: 1 / -1; }
+.ble-field { display: flex; flex-direction: column; gap: 6px; }
+.ble-field > span, .ble-label { font-size: 14px; font-weight: 600; }
+.ble-field small { color: var(--ble-muted); font-size: 13px; }
+.ble input:not([type=checkbox]):not([type=file]), .ble select, .ble textarea { width: 100%; padding: 9px 12px; border: 1px solid var(--ble-line);
+  border-radius: 8px; background: var(--ble-surface); color: var(--ble-ink); font: inherit; }
+.ble input[readonly] { background: var(--ble-soft); color: var(--ble-muted); }
+.ble textarea { min-height: 480px; resize: vertical; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 14px; line-height: 1.55; }
+.ble-checks { display: flex; flex-wrap: wrap; gap: 24px; }
+.ble-checks label { display: flex; gap: 8px; align-items: center; }
+
+.ble-write { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; align-items: start; }
+.ble-preview { display: flex; flex-direction: column; gap: 6px; }
+.ble-preview-page.blog { max-width: none; margin: 0; padding: 20px 24px; min-height: 480px; max-height: 80vh; overflow: auto;
+  background: var(--ble-surface); border: 1px solid var(--ble-line); border-radius: 8px; }
+
+.ble-status { min-height: 1.4em; margin: 0; font-size: 14px; }
+.ble-status--ok { color: var(--ble-muted); }
+.ble-status--bad { color: var(--ui-la-fg, #B42318); font-weight: 600; }
+
+.ble-pictures { margin-top: 32px; }
+.ble-upload { margin-right: 12px; }
+.ble-picture-list { list-style: none; margin: 16px 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 12px; }
+.ble-picture-list li { display: grid; grid-template-columns: 64px 1fr; gap: 6px 12px; align-items: center; padding: 10px;
+  background: var(--ble-surface); border: 1px solid var(--ble-line); border-radius: var(--ble-radius); font-size: 14px; word-break: break-all; }
+.ble-picture-list img { grid-row: span 2; width: 64px; height: 64px; object-fit: cover; border-radius: 6px; background: var(--ble-soft); }
+.ble-picture-actions { display: flex; flex-wrap: wrap; gap: 6px; }
+.ble-picture-actions .ble-btn { padding: 4px 12px; font-size: 13px; }
+
+@media (max-width: 860px) {
+  .ble { padding: 20px 16px 64px; }
+  .ble-write { grid-template-columns: 1fr; }
+  .ble-table thead { display: none; }
+  .ble-table, .ble-table tbody, .ble-table tr, .ble-table td { display: block; width: 100%; }
+  .ble-table tr { border-bottom: 1px solid var(--ble-line); padding: 8px 0; }
+  .ble-table td { border: 0; padding: 4px 14px; }
+}

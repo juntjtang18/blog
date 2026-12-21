@@ -1,6 +1,6 @@
 # D2 · blog — Posts in the database, written on the website
 
-**Status:** 2026-12-21, decided, for building (package ecmonster/aec-ai#94, aec-ai #95)
+**Status:** 2026-12-21, package built and released as v0.2.0 (ecmonster/aec-ai#94); aec-ai adoption next (#95)
 **Package:** `@langgo/blog` v0.2.0 · builds on [D1](./D1-blog-module.md)
 **First host:** aec-ai (it runs on MySQL already: test and prod each have their own database)
 **Follows:** A2 design and coding principles (three layers, one owner per rule, the view never reads data, stateless processes)
@@ -83,10 +83,12 @@ The package follows A2: **UI → Business → Data**, each a folder of classes, 
 src/
   data/       post-store.ts (PostStore, the interface) · mysql-store.ts (MySqlStore) · memory-store.ts (MemoryStore)
               file-store.ts (FileStore) · blog-tables.ts (BLOG_MIGRATIONS)
-  model/      post.ts (Post) · author.ts (Author) · picture.ts (Picture) · post-shelf.ts (PostShelf) · desk.ts (EditorDesk)
+  model/      records.ts (PostRecord, AuthorRecord, Picture, PictureInfo: the stored shapes) · post.ts (Post)
+              author.ts (Author) · picture-file.ts (PictureFile) · post-shelf.ts (PostShelf) · editor-desk.ts (EditorDesk)
   business/   blog.ts (Blog, for readers) · blog-editor.ts (BlogEditor, for writers)
-  ui/         readers: blog-pages.ts · blog-routes.ts · skins/ (as D1)
+  ui/         readers: blog-pages.ts · blog-routes.ts · skins/ (as D1) · fresh.ts (sendFresh, both sides)
   ui/editor/  editor-pages.ts (EditorPages) · editor-routes.ts (EditorRoutes) · editor.css · editor.js
+  shared/     log.ts (Log: what every layer may write to)
 ```
 
 ```mermaid
@@ -100,7 +102,8 @@ classDiagram
     +constructor(site, frame, path)
     +posts(desk, request) html
     +post(form, request) html
-    +authors(list, request) html
+    +authors(view, request) html
+    +preview(markdown) html
   }
   class BlogEditor {
     +constructor(store, now)
@@ -108,11 +111,10 @@ classDiagram
     +form(slug) PostForm
     +save(input, by) Saved or Problems
     +remove(slug)
-    +preview(markdown) html
-    +authors() Author[]
+    +authors() AuthorsView
     +saveAuthor(input, by) Saved or Problems
     +removeAuthor(id)
-    +savePicture(file, type, bytes, by) Saved or Problems
+    +savePicture(file, bytes, by) Saved or Problems
     +removePicture(file)
   }
   class Post {
@@ -124,12 +126,13 @@ classDiagram
   class Author {
     +problems() string[]
   }
-  class Picture {
-    +file +type +bytes
+  class PictureFile {
+    +constructor(file, bytes)
+    +type
     +problems() string[]
   }
   class EditorDesk {
-    +constructor(posts, authors, pictures, today)
+    +constructor(posts, authors, today)
     +rows() EditorRow[]
   }
   class PostStore {
@@ -138,11 +141,11 @@ classDiagram
     +authors() AuthorRecord[]
     +media(file) Picture
     +pictures() PictureInfo[]
-    +savePost(record, was, by)
+    +savePost(record, by, now)
     +removePost(slug)
-    +saveAuthor(record, by)
+    +saveAuthor(record, by, now)
     +removeAuthor(id)
-    +savePicture(picture, by)
+    +savePicture(file, picture, by, now)
     +removePicture(file)
   }
   class MySqlStore {
@@ -155,7 +158,7 @@ classDiagram
   BlogEditor --> PostStore
   BlogEditor --> Post
   BlogEditor --> Author
-  BlogEditor --> Picture
+  BlogEditor --> PictureFile
   BlogEditor --> EditorDesk
   PostStore <|.. MySqlStore
   PostStore <|.. MemoryStore
@@ -165,13 +168,13 @@ classDiagram
 | Layer | Class | Its job | Never |
 |---|---|---|---|
 | UI | `EditorRoutes` | The controller: maps each editor address (§4) to one `BlogEditor` call, then `EditorPages` or a JSON answer | Rules, SQL, HTML strings; deciding who may use it |
-| UI | `EditorPages` | Draws the editor's pages from the page models it is handed, in the host's frame; `editor.js` calls the editor's addresses (save, preview, upload) | Reads the store or calls `BlogEditor` |
-| Business | `BlogEditor` | Every writer's action: builds the models from what was sent, asks them for problems, saves through the store, hands back page models | HTML, HTTP, SQL, who may write |
+| UI | `EditorPages` | Draws the editor's pages from the page models it is handed, in the host's frame, and the preview (the body as the post page draws it, picture paths pointed at the blog); `editor.js` calls the editor's addresses (save, preview, upload) | Reads the store or calls `BlogEditor` |
+| Business | `BlogEditor` | Every writer's action: builds the models from what was sent, asks them for problems, saves through the store, hands back page models. Moving a post not yet live = save under the new address, then remove the old | HTML, HTTP, SQL, who may write |
 | Model | `Post` | One post and its rules: live on a day, its state (Draft, Scheduled, Live), what is missing or wrong (title, date, address), whether its address may change (§4) | I/O, the clock (it is given `today`) |
 | Model | `Author` | One author and its rules: an id and a name | I/O |
-| Model | `Picture` | One picture and its rules: its name, type (png, jpg, gif, webp, svg) and size (10 MB) | I/O |
+| Model | `PictureFile` | One picture and its rules: its name, type from the name (png, jpg, gif, webp, svg) and size (10 MB) | I/O |
 | Model | `EditorDesk` | The posts list as writers see it: every post newest first, each with its state, author name and last save | I/O, the clock |
-| Data | `PostStore` | The interface every store meets: read (as D1) and write | Live dates, HTML, rules |
+| Data | `PostStore` | The interface every store meets: read (as D1) and write; each write is given `by` and `now`, so no store reads the clock | Live dates, HTML, rules |
 | Data | `MySqlStore` | The three tables through the host's pool: any object with mysql2's `query(sql, params)`, so the package does not depend on mysql2 | Holds rows between calls |
 | Data | `MemoryStore` | The same in memory, for tests and a host copy without a database | Outlives its process |
 | Data | `FileStore` | Reads as before; now also writes `{slug}.md`, `.blog.json` and `media/` | — |
@@ -206,7 +209,7 @@ Editor addresses (all under `{editor}`):
 | Method | Address | Does |
 |---|---|---|
 | GET | `/`, `/new`, `/post/{slug}`, `/authors` | The pages |
-| POST | `/post` | Save a post (JSON; `was` = its address before, to move a post not yet live) |
+| POST | `/post` | Save a post (JSON; `was` = its address before, to move a post not yet live): 200 `{ saved }` or 422 `{ problems }` |
 | DELETE | `/post/{slug}` | Remove a post |
 | POST | `/preview` | The body as HTML |
 | PUT | `/picture/{file}` | Save a picture (its bytes) |
@@ -222,7 +225,7 @@ const store = pool ? new MySqlStore(pool) : new MemoryStore();
 
 app.register(blogRoutes(new Blog({ store }), new BlogPages({ site, frame: siteFrame })));
 app.register(async (scope) => {
-  scope.addHook('preHandler', requireRole('blog-editor', 'admin'));      // the host's guard
+  scope.addHook('preHandler', requireRole('blog-editor'));               // the host's guard
   const editor = new EditorRoutes(new BlogEditor({ store }), new EditorPages({ site, frame: editorFrame, path: '/admin/blog' }), (r) => r.principal.email);
   scope.register(editor.plugin());
 });
@@ -241,24 +244,24 @@ app.register(async (scope) => {
 ## 6. aec-ai
 
 - **Store:** `BLOG_MIGRATIONS` join its migrations; `MySqlStore(pool)` when the copy has a database, `MemoryStore` when not.
-- **A role for writing posts: `blog-editor`.** An aec-ai account holds one role (account-core keeps one `role` per account), so admin is granted it by the guard: the editor lets in `blog-editor` and `admin`. A writer who is not an admin gets `blog-editor` (`npm run account:role {email} blog-editor`).
-- **Where it sits:** `/admin/blog`, a **Blog** tab among the admin tabs. The admin tabs show by role, so a `blog-editor` sees only Blog; the top bar's Admin link takes each role to the first tab it opens.
+- **A role for writing posts: `blog-editor`.** An account holds many roles (account-core v0.3.0, its D2), so the guard asks for `blog-editor` alone, and each admin is granted it as well. A writer who is not an admin is granted only `blog-editor`; the role script grants and revokes one role.
+- **Where it sits:** `/admin/blog`, a **Blog** tab among the admin tabs. Each tab shows to the role it needs, and the top bar's Admin link shows when the account holds any of them, taking it to the first tab it opens; a `blog-editor` alone sees only Blog.
 - `by` = the account's email.
 - The site's posts folder (`src/blog/data/posts/`) and its build copy step go; the banned-words check reads the database's posts (an e2e on the MySQL test database). There are no posts to move: the folder holds none.
 - aec-ai's own code follows the same layers: the frame and the guard are UI; it adds no business or data code for the blog.
 
 ## 7. Plan
 
-1. **Package v0.2.0** (ecmonster/aec-ai#94): the classes of §3; the example host gets the editor. Tests: unit on each model (`Post`, `Author`, `Picture`, `EditorDesk`) and on `BlogEditor` over `MemoryStore`; each store's writes; `MySqlStore` against a real MySQL (a local container, gated by `BLOG_TEST_DB_URL`); route tests for every editor address. Release `v0.2.0` by tag on `main`.
-2. **aec-ai** (ecmonster/aec-ai#95): bump to `#v0.2.0`, migrations, the store, the `blog-editor` role, Admin → Blog, remove the posts folder; e2e on MySQL: write a post in the editor, see it on `/blog`. Verify on test.aec-ai.com.
+1. **Package v0.2.0** (ecmonster/aec-ai#94, done): the classes of §3; the example host gets the editor. Tests: unit on each model (`Post`, `Author`, `PictureFile`, `EditorDesk`) and on `BlogEditor` over `MemoryStore`; each store's writes; `MySqlStore` against a real MySQL (a local container, gated by `BLOG_TEST_DB_URL`); route tests for every editor address. Release `v0.2.0` by tag on `main`.
+2. **aec-ai** (ecmonster/aec-ai#95): bump to blog `#v0.2.0` and account-core `#v0.3.0`, migrations, the store, the `blog-editor` role, Admin → Blog, remove the posts folder; e2e on MySQL: write a post in the editor, see it on `/blog`. Verify on test.aec-ai.com.
 
 ## 8. Done when
 
-- A `blog-editor` or an admin writes a post on `/admin/blog`, saves, and readers see it on `/blog` at once, on every process.
+- An account holding `blog-editor` (every admin does) writes a post on `/admin/blog`, saves, and readers see it on `/blog` at once, on every process.
 - A post dated later shows as Scheduled in the editor and 404 to readers until its day; a draft never shows.
 - A post's address changes while it is not live, and is refused once it is.
 - A picture uploaded in the editor shows in the post; replaced, it shows the new one on the next view.
-- The host's guard is the editor's only door: in aec-ai's e2e a visitor and an account with neither role get no editor page and no save; a `blog-editor` sees only the Blog tab.
+- The host's guard is the editor's only door: in aec-ai's e2e a visitor and an account without `blog-editor` get no editor page and no save; a `blog-editor` sees only the Blog tab.
 - Each class sits in one layer and calls only the layer below (a boundary test in the package, as aec-ai has).
 - Swapping `MySqlStore` for `MemoryStore` or `FileStore` changes no other line.
 
@@ -274,5 +277,5 @@ app.register(async (scope) => {
 ## 10. Decided 2026-12-21
 
 1. **Pictures in the database** for now (`blog_pictures`); S3 can come later as another store.
-2. **A role for writing posts:** aec-ai adds `blog-editor`, and admin has it too (§6).
+2. **A role for writing posts:** aec-ai adds `blog-editor`, and each admin is granted it too (§6); an account may hold many roles (account-core v0.3.0).
 3. **Address:** asked, left to this design: it may change while the post is not live, and is fixed once live (§4).

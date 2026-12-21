@@ -34,8 +34,12 @@ export interface PageContent {
   body: string;
 }
 
-// The host's side of every page (D1 §5): which skin a request is in, and the site's page around the blog's content.
-export interface Frame {
-  skin(request: FastifyRequest): string;
+// The host's page around the package's content. The editor's frame (D2 §5) is only this: the editor has one look.
+export interface PageFrame {
   page(content: PageContent, request: FastifyRequest): string | Promise<string>;
+}
+
+// The host's side of every reader's page (D1 §5): which skin a request is in, and the site's page around the blog's content.
+export interface Frame extends PageFrame {
+  skin(request: FastifyRequest): string;
 }

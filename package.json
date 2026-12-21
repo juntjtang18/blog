@@ -1,7 +1,7 @@
 {
   "name": "@langgo/blog",
-  "version": "0.1.0",
-  "description": "A blog any site adds with three objects: a store, its site, a frame. List, post, topic and author pages in three skins, RSS, sitemap.",
+  "version": "0.2.0",
+  "description": "A blog any site adds with three objects: a store, its site, a frame. List, post, topic and author pages in three skins, RSS, sitemap; posts in files or the site's database, written in an editor.",
   "license": "MIT",
   "type": "module",
   "repository": { "type": "git", "url": "git+https://github.com/juntjtang18/blog.git" },
@@ -17,6 +17,7 @@
     "prepare": "npm run build",
     "typecheck": "tsc --noEmit",
     "test": "node --import tsx --test \"test/**/*.test.ts\"",
+    "test:e2e": "scripts/test-mysql.sh",
     "example": "tsx example/server.ts"
   },
   "dependencies": {
@@ -28,6 +29,7 @@
   "devDependencies": {
     "@types/node": "^22.20.7",
     "fastify": "^5.12.8",
+    "mysql2": "^3.27.0",
     "tsx": "^4.23.15",
     "typescript": "^5.9.3"
   }

@@ -1,8 +1,10 @@
 // A demo host: the three objects D1 §5 asks for, on a bare Fastify app. Run: npm run example → http://localhost:3040/blog
 // Pick the skin with ?skin=grid|index|reading (kept in a cookie), as a host's Appearance setting would.
+// The editor (D2) is at http://localhost:3040/admin/blog. The demo's posts are copied into memory at start, so writing
+// in the editor never changes the files in example/posts/; a real host gives MySqlStore over its database.
 import Fastify, { type FastifyRequest } from 'fastify';
 
-import { Blog, BlogPages, FileStore, blogRoutes, type Frame, type PageContent } from '../src/index.js';
+import { Blog, BlogEditor, BlogPages, EditorPages, EditorRoutes, FileStore, MemoryStore, blogRoutes, type Frame, type PageContent, type PostStore } from '../src/index.js';
 
 const SKINS = ['grid', 'index', 'reading'];
 
@@ -47,8 +49,22 @@ ${content.body}
   }
 }
 
-const blog = new Blog({ store: new FileStore(new URL('./posts/', import.meta.url)) });
-const pages = new BlogPages({ site: { name: 'Demo site', url: 'http://localhost:3040', intro: 'How AI draws building systems, and what we learn doing it.' }, frame: new DemoFrame() });
+// The example posts, authors and pictures, copied into a store the editor may change.
+async function copyInto(store: PostStore, from: PostStore) {
+  const at = new Date();
+  for (const post of await from.all()) await store.savePost(post, 'example', at);
+  for (const author of await from.authors()) await store.saveAuthor(author, 'example', at);
+  for (const { file } of await from.pictures()) await store.savePicture(file, (await from.media(file))!, 'example', at);
+}
+const store = new MemoryStore();
+await copyInto(store, new FileStore(new URL('./posts/', import.meta.url)));
+
+const site = { name: 'Demo site', url: 'http://localhost:3040', intro: 'How AI draws building systems, and what we learn doing it.' };
+const blog = new Blog({ store });
+const pages = new BlogPages({ site, frame: new DemoFrame() });
+// The editor's frame: the demo's page with no skin. A real host puts its guard around the editor (who may write).
+const editorFrame = { page: (content: PageContent, request: FastifyRequest) => new DemoFrame().page(content, request) };
+const editor = new EditorRoutes(new BlogEditor({ store }), new EditorPages({ site, frame: editorFrame, path: '/admin/blog' }), () => 'demo writer');
 
 const app = Fastify();
 app.addHook('onSend', async (request, reply) => {
@@ -56,5 +72,6 @@ app.addHook('onSend', async (request, reply) => {
   if (asked) reply.header('set-cookie', `skin=${asked}; Path=/; SameSite=Lax`);
 });
 await app.register(blogRoutes(blog, pages));
+await app.register(editor.plugin());
 await app.listen({ port: Number(process.env.PORT ?? 3040) });
-console.log('demo blog on http://localhost:3040/blog');
+console.log('demo blog on http://localhost:3040/blog, its editor on http://localhost:3040/admin/blog');

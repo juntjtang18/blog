@@ -1,10 +1,10 @@
-import { createHash } from 'node:crypto';
 import { readFile } from 'node:fs/promises';
 
-import type { FastifyInstance, FastifyReply, FastifyRequest } from 'fastify';
+import type { FastifyInstance, FastifyReply } from 'fastify';
 
 import type { Blog } from '../business/blog.js';
 import { SKINS, type BlogPages } from './blog-pages.js';
+import { sendFresh } from './fresh.js';
 
 const HTML = 'text/html; charset=utf-8';
 
@@ -14,13 +14,6 @@ const STYLESHEETS = new Map<string, URL>([
   ...SKINS.map((s) => [s.id, new URL(`./skins/${s.id}/${s.id}.css`, import.meta.url)] as [string, URL]),
 ]);
 
-// A file the browser asks for each time: 304 while it has not changed, so a replaced picture or a new stylesheet shows at once.
-function sendFresh(request: FastifyRequest, reply: FastifyReply, type: string, body: Buffer | string) {
-  const etag = `"${createHash('sha1').update(body).digest('base64url')}"`;
-  reply.header('cache-control', 'no-cache').header('etag', etag);
-  if (request.headers['if-none-match'] === etag) return reply.code(304).send();
-  return reply.type(type).send(body);
-}
 
 // The blog's addresses (D1 §2), at the path the site gives (/blog when left out). Register with app.register(blogRoutes(blog, pages)).
 export function blogRoutes(blog: Blog, pages: BlogPages) {

@@ -1,13 +1,13 @@
 # @langgo/blog
 
-A blog any site adds with three objects: a **store** (where the posts are), its **site** (name and address) and a **frame** (the site's page around the blog, and which skin to draw). The package draws the list, topic, author and post pages in one of three skins, and serves pictures, RSS and a sitemap.
+A blog any site adds with three objects: a **store** (where the posts are), its **site** (name and address) and a **frame** (the site's page around the blog, and which skin to draw). The package draws the list, topic, author and post pages in one of three skins, and serves pictures, RSS and a sitemap. Its **editor** lets the site's staff write posts on the site; with `MySqlStore` a saved post shows at once.
 
-Design: [docs/D1-blog-module.md](docs/D1-blog-module.md).
+Design: [docs/D1-blog-module.md](docs/D1-blog-module.md) (the blog) · [docs/D2-blog-database-and-editor.md](docs/D2-blog-database-and-editor.md) (the database and the editor).
 
 ## Add it to a site
 
 ```bash
-npm install github:juntjtang18/blog#v0.1.0
+npm install github:juntjtang18/blog#v0.2.0
 ```
 
 ```ts
@@ -35,7 +35,45 @@ await app.register(blogRoutes(blog, pages));             // a Fastify app
 - `frame.page` may be async (to read the signed-in user, for example).
 - Colours come from ui-kit's `--ui-*` tokens and headings use `--ui-font-heading`; without them the blog falls back to Soft Blueprint.
 - A post that embeds a YouTube `<iframe>` needs `frame-src` for YouTube in the site's Content-Security-Policy.
-- To keep posts somewhere other than files, write a class that implements `PostStore` (`all()`, `authors()`, `media(file)`).
+- To keep posts somewhere else, write a class that implements `PostStore` (reads: `all`, `authors`, `media`, `pictures`; writes: `savePost`, `removePost`, `saveAuthor`, `removeAuthor`, `savePicture`, `removePicture`).
+
+## Posts in the site's database, written in the editor
+
+```ts
+import { BLOG_MIGRATIONS, BlogEditor, EditorPages, EditorRoutes, MemoryStore, MySqlStore } from '@langgo/blog';
+
+// The tables: run BLOG_MIGRATIONS ({ name, sql }[]) once each, with the site's own migrations.
+const store = pool ? new MySqlStore(pool) : new MemoryStore();   // pool: mysql2's, or any object with query(sql, values)
+
+// The reader's pages, on the same store
+await app.register(blogRoutes(new Blog({ store }), pages));
+
+// The editor, inside the site's own guard: who may write is the site's rule, never the package's.
+await app.register(async (scope) => {
+  scope.addHook('preHandler', requireRole('blog-editor'));
+  const editor = new EditorRoutes(
+    new BlogEditor({ store }),
+    new EditorPages({ site, frame: adminFrame, path: '/admin/blog' }),   // adminFrame: { page(content, request) }
+    (request) => request.principal.email,                                 // the name each save is kept under
+  );
+  await scope.register(editor.plugin());
+});
+```
+
+| Editor address | Does |
+|---|---|
+| `GET {editor}` | Every post: title, date, state (Draft, Scheduled, Live), topic, author, last saved |
+| `GET {editor}/new`, `GET {editor}/post/{slug}` | A post's form, its Markdown with a live preview, and the pictures |
+| `GET {editor}/authors` | The authors |
+| `POST {editor}/post` (JSON) | Save a post: `{ saved }`, or 422 `{ problems }` |
+| `POST {editor}/preview` | The Markdown as the post page draws it |
+| `PUT {editor}/picture/{file}` (the bytes) | Save a picture, up to 10 MB; the same name replaces it |
+| `POST {editor}/author` (JSON) | Save an author |
+| `DELETE {editor}/post/{slug}`, `/picture/{file}`, `/author/{id}` | Remove one |
+
+- A post's address can change while it is a draft or scheduled; once live it is fixed.
+- Title and date are required, even on a draft.
+- The editor's script is `{editor}/assets/editor.js`, from the site's own address, so a Content-Security-Policy of `script-src 'self'` allows it.
 
 ## Addresses
 
@@ -82,8 +120,11 @@ The post, in Markdown. A picture: ![What it shows](media/ti-plan.png)
 
 ```bash
 npm install
-npm test          # unit and route tests
-npm run example   # a demo host on http://localhost:3040/blog (?skin=grid|index|reading)
+npm test          # unit, store and route tests
+npm run test:e2e  # MySqlStore on a throwaway MySQL 8 in Docker (port 3398)
+npm run example   # a demo host on http://localhost:3040/blog (?skin=grid|index|reading), its editor on /admin/blog
 ```
 
-Released by tag on `main` (`v0.1.0`); hosts install the tag, and `prepare` builds `dist/` on install.
+The code follows A2: `ui/` → `business/` → `data/`, with `model/` (one object and its rules, no I/O) beside them and `shared/` for what every layer may use. `test/boundary.test.ts` fails the build when a file imports a layer above its own.
+
+Released by tag on `main` (`v0.2.0`); hosts install the tag, and `prepare` builds `dist/` on install.

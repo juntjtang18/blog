@@ -1,40 +1,21 @@
-// What every store gives the blog (D1 §3, §4). The host passes one: FileStore, or its own class.
+// What every store gives the blog (D1 §3, §4; D2 §3). The host passes one: MySqlStore, MemoryStore, FileStore, or its own class.
+import type { AuthorRecord, Picture, PictureInfo, PostRecord } from '../model/records.js';
 
-// One post as the store keeps it. A store gives only posts that have a title and a date.
-export interface PostRecord {
-  slug: string;
-  title: string;
-  date: string; // YYYY-MM-DD, the day the post goes live (UTC)
-  description?: string;
-  author?: string; // an AuthorRecord id
-  topic?: string;
-  cover?: string; // a picture's file name, as media() takes it
-  coverAlt?: string;
-  featured?: boolean;
-  draft?: boolean;
-  body: string; // Markdown
-}
+export type { AuthorRecord, Picture, PictureInfo, PostRecord } from '../model/records.js';
+export type { Log } from '../shared/log.js';
 
-export interface AuthorRecord {
-  id: string;
-  name: string;
-  role?: string;
-  bio?: string;
-  photo?: string; // a picture's file name, as media() takes it
-}
-
-export interface Picture {
-  type: string; // its content type, e.g. image/png
-  body: Buffer;
-}
-
+// Reads (every page) and writes (the editor). A store holds nothing between calls and knows no rule: the models
+// check a record before the editor saves it. `now` comes in, so a store never reads the clock.
 export interface PostStore {
-  all(): Promise<PostRecord[]>;
+  all(): Promise<PostRecord[]>; // every post: drafts and later ones too
   authors(): Promise<AuthorRecord[]>;
   media(file: string): Promise<Picture | null>;
-}
+  pictures(): Promise<PictureInfo[]>; // every picture, by name
 
-// Where the blog writes warnings about bad data. console fits.
-export interface Log {
-  warn(message: string): void;
+  savePost(post: PostRecord, by: string, now: Date): Promise<void>; // adds it, or replaces the post with its slug
+  removePost(slug: string): Promise<void>;
+  saveAuthor(author: AuthorRecord, by: string, now: Date): Promise<void>;
+  removeAuthor(id: string): Promise<void>;
+  savePicture(file: string, picture: Picture, by: string, now: Date): Promise<void>;
+  removePicture(file: string): Promise<void>;
 }
