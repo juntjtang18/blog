@@ -282,7 +282,7 @@ sequenceDiagram
 ## 8. Plan
 
 1. **Package** (this repo): the classes of §4, extracted from aec-ai's `src/blog`, with skins A, D and B drawn from the designs; unit tests on `Post`, `PostShelf` and `FileStore` (fixtures), one route test per page on a bare Fastify app. Release `v0.1.0` by tag on `main`.
-2. **aec-ai adopts it** (an aec-ai issue of its own): give its test and prod hosts read access to this private repo (a deploy key and the insteadOf rule each host already uses for private packages), add the package, write `SiteFrame` with a blog skin for each site skin, move its posts folder, remove `src/blog` and `blog.css`, keep its banned-words test.
+2. **aec-ai adopts it** (ecmonster/aec-ai#92): install the package from its release tag (`github:juntjtang18/blog#v0.1.0`; the repo is public, so a host needs no key), write `SiteFrame` with a blog skin for each site skin, move its posts folder, remove `src/blog` and `blog.css`, keep its banned-words test.
 
 ## 9. Done when
 
@@ -297,7 +297,7 @@ sequenceDiagram
 1. **aec-ai's blog skins:** Workbench → A, Conversation → D, Drafting → B.
 2. **Topic, no tags:** one `topic` a post.
 3. **Featured:** the `featured` flag, falling back to the newest post (§7).
-4. **Visibility:** the repo stays private for now; each host that installs the package needs a deploy key (§8).
+4. **Visibility:** public (changed 2026-12-21, was private), so a host installs the release tag with no deploy key (§8).
 
 ## 11. Left out
 
